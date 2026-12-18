@@ -1,0 +1,13 @@
+<div class="min-h-screen bg-[#FFF7CC]">
+  <header class="bg-[#FFCB05] text-[#2A75BB] p-4 flex items-center gap-4 shadow-md sticky border-b-4 border-[#2A75BB]">
+    <button (click)="toggleSidebar()" class="text-2xl bg-[#2A75BB] text-white w-10 h-10 rounded-full hover:bg-[#CC0000]">☰</button>
+    <h1 class="text-xl font-black tracking-wide">⚡ Entrenador Pokémon</h1>
+    <span class="ml-auto bg-[#CC0000] text-white text-xs font-bold px-3 py-1 rounded-full">POKEDEX</span>
+  </header>
+
+  <app-sidebar [isOpen]="isSidebarOpen" (close)="toggleSidebar()"></app-sidebar>
+
+  <main class="p-6">
+    <router-outlet></router-outlet>
+  </main>
+</div>

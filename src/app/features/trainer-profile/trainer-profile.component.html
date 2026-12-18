@@ -1,0 +1,81 @@
+<div class="min-h-screen bg-white font-sans">
+  <div class="max-w-5xl mx-auto px-6 pb-10">
+    <p class="text-[#2A75BB] font-bold text-[18px] mt-2">‹ ¡Hola! Configuremos tu perfil</p>
+    <p class="text-gray-500 text-[12px] font-medium">Queremos conocerte mejor</p>
+
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="flex flex-col md:flex-row gap-12 mt-6 items-start justify-center">
+
+   
+      <div class="bg-[#FFCB05] rounded-[18px] px-6 py-5 w-[280px] text-center shadow-md shrink-0 mx-auto md:mx-0">
+        <p class="font-bold text-[15px] mb-4">Imágen perfil</p>
+        <label class="cursor-pointer block">
+          <div class="w-[150px] h-[150px] mx-auto rounded-full bg-white p-1 overflow-hidden shadow flex items-center justify-center text-5xl">
+            <img *ngIf="photoUrl" [src]="photoUrl" class="w-full h-full object-cover rounded-full">
+            <span *ngIf="!photoUrl">📸</span>
+          </div>
+          <div class="mt-6 bg-white rounded-[4px] px-2 py-1.5 flex justify-between items-center shadow-sm">
+            <span class="text-[11px] font-medium truncate">imagen_perfil.jpg</span>
+            <span class="text-[#CC0000] text-[12px]">📷</span>
+          </div>
+          <span class="text-[11px] font-bold text-[#2A75BB]">Carga de foto (*) - Click aquí</span>
+          <input type="file" accept="image/*" (change)="onPhoto($event)" class="hidden">
+        </label>
+        <p *ngIf="!photoUrl && form.touched" class="text-red-600 text-[11px] font-bold mt-2">Campo requerido - Cargá tu foto</p>
+      </div>
+
+
+      <div class="flex-1 w-full max-w-[350px] mx-auto md:mx-0">
+        <h3 class="font-bold text-[17px] text-[#1A4D7A]">Tu información</h3>
+        <p class="text-gray-500 text-[11px]">Completa tu siguiente información para crear tu perfil</p>
+
+        <div class="mt-3 space-y-2.5">
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-700">Nombre: (*)</label>
+            <input formControlName="nombre" placeholder="Ej: José Sosa" class="w-full border border-gray-300 rounded-[4px] px-2 py-1 text-[12px] outline-none">
+            <p *ngIf="form.get('nombre')?.touched && form.get('nombre')?.invalid" class="text-red-600 text-[11px] font-bold mt-0.5">Campo requerido</p>
+          </div>
+
+        
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-700">Pasatiempo favorito: (*)</label>
+            <div class="border border-gray-300 rounded-[4px] p-2 flex flex-wrap gap-1.5">
+              <button type="button" *ngFor="let op of pasatiemposOpciones" (click)="togglePasatiempo(op)"
+                [class.bg-[#FFCB05]]="pasatiemposSeleccionados.includes(op)"
+                [class.bg-white]="!pasatiemposSeleccionados.includes(op)"
+                [class.border-[#CC0000]]="pasatiemposSeleccionados.includes(op)"
+                class="border border-gray-300 rounded-full px-2.5 py-1 text-[11px] font-bold">
+                {{ pasatiemposSeleccionados.includes(op) ? '✅ ' : '+ ' }}{{ op }}
+              </button>
+            </div>
+            <p class="text-[10px] text-gray-500">Podés elegir varios, mano. Elegidos: {{ pasatiemposSeleccionados.join(', ') || 'ninguno' }}</p>
+            <p *ngIf="form.get('pasatiempo')?.touched && form.get('pasatiempo')?.invalid" class="text-red-600 text-[11px] font-bold">Campo requerido</p>
+            <input type="hidden" formControlName="pasatiempo">
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-700">Fecha de Nacimiento: (*)</label>
+            <input type="date" formControlName="fechaNacimiento" class="w-full border border-gray-300 rounded-[4px] px-2 py-1 text-[12px] outline-none">
+            <p *ngIf="form.get('fechaNacimiento')?.touched && form.get('fechaNacimiento')?.invalid" class="text-red-600 text-[11px] font-bold mt-0.5">Campo requerido</p>
+          </div>
+
+          <div *ngIf="isMayor">
+            <label class="block text-[10px] font-semibold text-gray-700">Documento / DUI: (*)</label>
+            <input formControlName="dui" (input)="formatearDUI($event)" maxlength="10" inputmode="numeric" placeholder="00000000-0" class="w-full border border-gray-300 rounded-[4px] px-2 py-1 text-[12px] outline-none">
+            <p *ngIf="form.get('dui')?.touched && form.get('dui')?.invalid" class="text-red-600 text-[11px] font-bold mt-0.5">Campo requerido</p>
+          </div>
+        </div>
+
+        <div class="flex justify-center mt-4">
+          <button type="submit" class="bg-[#1A4D7A] text-white font-bold text-[12px] px-8 py-1.5 rounded-[4px]">Continuar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+
+  <div *ngIf="cargando" class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg" class="h-8 mb-8">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" class="w-20 h-20 animate-bounce">
+    <p class="font-bold text-[14px] mt-3">Cargando...</p>
+  </div>
+</div>

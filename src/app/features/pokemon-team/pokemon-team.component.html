@@ -1,0 +1,75 @@
+<div class="min-h-screen bg-white font-sans">
+  <div class="px-6 pt-3">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg" alt="Pokémon" class="h-8">
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 pb-10">
+    <p class="text-[#2A75BB] font-bold text-[18px] mt-2">‹ ¡Ya casi terminamos!</p>
+    <p class="text-gray-500 text-[12px] font-medium">Revisa tu información, y completa lo solicitado.</p>
+
+    <div class="flex flex-col md:flex-row gap-8 mt-6 items-start">
+
+     
+      <div class="bg-[#FFCB05] rounded-[18px] px-6 py-5 w-[240px] text-center shadow-md shrink-0 mx-auto md:mx-0">
+        <p class="font-bold text-[16px]">{{ entrenador?.nombre || 'Entrenador' }}</p>
+        <div class="w-[120px] h-[120px] mx-auto rounded-full bg-white p-1 overflow-hidden shadow mt-3 flex items-center justify-center">
+          <img *ngIf="entrenador?.photoUrl" [src]="entrenador?.photoUrl" class="w-full h-full object-cover rounded-full">
+          <span *ngIf="!entrenador?.photoUrl" class="text-4xl">👤</span>
+        </div>
+        <div class="text-left mt-5 text-[11px] space-y-1">
+          <p><span class="font-bold">Pasatiempo:</span> {{ entrenador?.pasatiempo || '...' }}</p>
+          <p><span class="font-bold">Edad:</span> {{ edad }} años</p>
+        </div>
+        <p class="text-[11px] font-bold mt-4">Tu equipo: {{ seleccionados.length }} / 3 ⚡</p>
+        <div class="flex justify-center gap-2 mt-2 min-h-[40px]">
+          <img *ngFor="let p of seleccionados" [src]="p.image" class="w-10 h-10 bg-white rounded-full p-1">
+        </div>
+      </div>
+
+     
+      <div class="flex-1 w-full">
+        <h3 class="font-bold text-[16px] text-[#1A4D7A]">Pokémon</h3>
+        <p class="text-gray-500 text-[11px]">Selecciona 3 Pokémon para que sean parte de tu equipo - Primera generación - PokeApi • Elige 3, entrenador</p>
+
+        <div class="relative mt-3">
+          <span class="absolute left-2 top-1.5 text-[12px]">🔍</span>
+          <input [(ngModel)]="busqueda" (input)="filtrar()" placeholder="Buscar por código, nombre..."
+            class="w-full border border-gray-300 rounded-[4px] pl-7 pr-2 py-1.5 text-[12px] outline-none">
+        </div>
+
+        <p *ngIf="cargando" class="text-center font-black text-xl animate-pulse mt-4">Cargando Pokémon... ⚡</p>
+
+     
+        <cdk-virtual-scroll-viewport *ngIf="!cargando" itemSize="110" class="h-[420px] w-full mt-3">
+          <div *cdkVirtualFor="let p of filtrados" (click)="toggle(p)"
+            [ngClass]="estaSeleccionado(p)
+              ? 'bg-[#FFCB05] border-[#CC0000] border-2 shadow-lg shadow-yellow-400'
+              : 'bg-white border-gray-200 border'"
+            class="flex items-center gap-4 rounded-[10px] p-2 mb-2 cursor-pointer hover:bg-[#FFF7CC] shadow-sm transition-all">
+
+            <img [src]="p.image" [alt]="p.name" class="w-20 h-20 shrink-0">
+            <div class="flex-1 text-left">
+              <p class="font-bold capitalize text-[13px]">{{ p.name }}</p>
+              <p class="text-[11px] font-bold text-gray-500">#{{ p.id }}</p>
+            </div>
+            <p *ngIf="estaSeleccionado(p)" class="bg-[#CC0000] text-white font-bold text-[11px] px-3 py-1 rounded-full">✅ EN TU EQUIPO</p>
+            <p *ngIf="!estaSeleccionado(p)" class="text-[#2A75BB] font-bold text-[11px] px-2">+ AGREGAR</p>
+          </div>
+        </cdk-virtual-scroll-viewport>
+
+        <p *ngIf="!cargando && filtrados.length === 0" class="text-center font-bold mt-6">No se encontró ningún Pokémon, mano 😢</p>
+
+        <div class="flex justify-center mt-4">
+          <button *ngIf="seleccionados.length === 3" (click)="guardarEquipo()" class="bg-[#D9D9D9] text-gray-600 font-bold text-[12px] px-10 py-1.5 rounded-[4px]">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div *ngIf="cargandoGuardar" class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg" class="h-8 mb-8">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" class="w-20 h-20 animate-bounce">
+    <p class="font-bold text-[14px] mt-3">Cargando perfil...</p>
+  </div>
+</div>

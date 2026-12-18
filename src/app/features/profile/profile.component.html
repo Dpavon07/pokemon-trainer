@@ -1,0 +1,48 @@
+<div class="min-h-screen bg-white font-sans">
+  <div class="max-w-6xl mx-auto px-6 pb-10">
+    <div class="flex items-center gap-3 mt-4">
+      <p class="font-bold text-[20px]">¡Hola {{ entrenador?.nombre || 'José' }}!</p>
+      <button (click)="irEditar()" class="border border-gray-300 rounded-full px-3 py-0.5 text-[10px] font-bold">✏️ Editar perfil</button>
+    </div>
+    <div class="flex flex-col md:flex-row gap-8 mt-6 items-start">
+      <div class="bg-[#FFCB05] rounded-[18px] px-6 py-5 w-[240px] text-center shadow-md shrink-0 mx-auto md:mx-0">
+        <div class="flex justify-between items-center">
+          <p class="font-bold text-[13px]">Entrenador</p>
+          <span class="text-[16px]">🏅</span>
+        </div>
+        <div class="w-[130px] h-[130px] mx-auto rounded-full bg-white p-1 overflow-hidden shadow mt-4 flex items-center justify-center">
+          <img *ngIf="entrenador?.photoUrl" [src]="entrenador?.photoUrl" class="w-full h-full object-cover rounded-full">
+          <span *ngIf="!entrenador?.photoUrl" class="text-4xl">👤</span>
+        </div>
+        <div class="text-left mt-6 text-[11px] space-y-1">
+          <p><span class="font-bold">Pasatiempo:</span> {{ entrenador?.pasatiempo || 'Ver Series' }}</p>
+          <p><span class="font-bold">Edad:</span> {{ edad }} años</p>
+        </div>
+      </div>
+      <div class="flex-1 w-full">
+        <div class="flex justify-between items-center">
+          <h3 class="font-bold text-[15px] text-[#1A4D7A]">Mis Pokémon</h3>
+          <button (click)="irEditarEquipo()" class="border border-gray-300 rounded-full px-3 py-0.5 text-[10px] font-bold">✏️ Editar</button>
+          <button (click)="nuevoEntrenador()" class="bg-[#CC0000] text-white font-bold text-[11px] px-4 py-1.5 rounded-[4px] mt-4">🔄 Nuevo Entrenador - Empezar de 0</button>
+        </div>
+        <div class="space-y-3 mt-3">
+          <div *ngFor="let p of equipo" class="bg-white rounded-[10px] shadow-sm border border-gray-100 p-3 flex gap-4 items-center">
+            <div class="w-[100px] text-center shrink-0">
+              <img [src]="p.image" class="w-20 h-20 mx-auto">
+              <p class="font-bold text-[12px] capitalize">{{ p.name }}</p>
+              <p class="text-[10px] text-gray-500">{{ p.tipo || p.type || 'Planta/Veneno' }}</p>
+            </div>
+            <div class="flex-1 space-y-1 text-[10px]">
+              <div *ngFor="let s of ['HP','Ataque','Defensa','Ataque Especial','Defensa Especial','Velocidad']; let i = index" class="flex items-center gap-2">
+                <span class="w-[90px]">{{ s }}</span>
+                <div class="flex-1 bg-gray-100 rounded-full h-[6px] overflow-hidden">
+                  <div class="h-full rounded-full bg-yellow-500" [style.width.%]="getStat(p, i)"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
