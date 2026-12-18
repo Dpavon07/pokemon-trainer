@@ -30,4 +30,6 @@ Y después: docker compose down
 
 docker compose up
 
-¡A jugar, Entrenador!
+¡A jugar, Entrenador!__
+
+Git Flow: main, develop and feature branches are used in this project.
